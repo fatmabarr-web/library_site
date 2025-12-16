@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harry Potter: Half Blood Prince</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      display: flex;
+      height: 100vh;
+      background: linear-gradient(to right, #f6f1e7 50%, #ffffff 50%);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 70px;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      border-right: 1px solid #ddd;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      font-size: 20px;
+      color: #666;
+    }
+
+    /* Main Content */
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 25px 50px;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    .top-bar input {
+      width: 50%;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 10px;
+      background: #f0f0f0;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .profile img {
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+    }
+
+    /* Book Section */
+    .book-section {
+      display: flex;
+      gap: 50px;
+    }
+
+    .book-cover img {
+      width: 220px;
+      box-shadow: 0px 15px 25px rgba(0, 0, 0, 0.25);
+      border-radius: 8px;
+    }
+
+    .book-info h1 {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    .book-info h3 {
+      color: #555;
+      margin-bottom: 10px;
+    }
+
+    .book-info .desc {
+      color: #777;
+      margin-bottom: 20px;
+      max-width: 500px;
+    }
+
+    .read-btn {
+      background: #1e2432;
+      color: #fff;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      margin-bottom: 40px;
+      transition: 0.3s;
+    }
+
+    .read-btn:hover {
+      background: #323a52;
+    }
+
+    /* Info Box */
+    .info-box {
+      display: flex;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      border-radius: 12px;
+      padding: 25px 30px;
+      gap: 40px;
+      max-width: 850px;
+    }
+
+    .info-column {
+      flex: 1;
+    }
+
+    .info-column h4 {
+      margin-bottom: 8px;
+      color: #222;
+    }
+
+    .info-column p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .review {
+      background: #fafafa;
+      padding: 15px;
+      border-left: 3px solid #222;
+      border-radius: 6px;
+    }
+
+    .review strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #111;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">🪄</div>
+      <nav>
+        <ul>
+          <li>🏠</li>
+          <li>🔖</li>
+          <li>📂</li>
+          <li>⚙️</li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content">
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <input type="text" placeholder="Search book name, author, edition...">
+        <div class="profile">
+          <img src="https://i.pravatar.cc/40" alt="profile">
+          <span>Alexander Mark</span>
+        </div>
+      </header>
+
+      <!-- Book Section -->
+      <section class="book-section">
+        <div class="book-cover">
+          <img src="https://m.media-amazon.com/images/I/81YOuOGFCJL._AC_UF1000,1000_QL80_.jpg" alt="Harry Potter">
+        </div>
+
+        <div class="book-info">
+          <h1>Harry Potter: Half Blood Prince</h1>
+          <h3>J.K. Rowling</h3>
+          <p class="desc">Get ready to uncover the dark secrets and betrayals in the book. A thrilling adventure awaits you.</p>
+
+          <button class="read-btn">Start reading →</button>
+
+          <div class="info-box">
+            <div class="info-column">
+              <h4>Description</h4>
+              <p>The story takes place during Harry’s sixth year at Hogwarts School of Witchcraft and Wizardry, where he discovers more about Lord Voldemort’s past and the prophecy that foretells his defeat.</p>
+              <p>With action-packed sequences, shocking twists, and moments of heart-wrenching tragedy, "Half-Blood Prince" is a must-read for any fan of the Harry Potter series.</p>
+              <div class="review">
+                <strong>Roberto Jordan</strong>
+                <p>“What a delightful and magical book! It indeed transports readers to the wizarding world.”</p>
+              </div>
+            </div>
+
+            <div class="info-column">
+              <h4>Editors</h4>
+              <p>J.K. Rowling (Author), Christopher Reath, Alena Cestabon, Steve Korg</p>
+
+              <h4>Language</h4>
+              <p>Standard English (USA & UK)</p>
+
+              <h4>Paperback</h4>
+              <p>Paper textured, full color, 345 pages<br>ISBN: 987-3-332564 455-B</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

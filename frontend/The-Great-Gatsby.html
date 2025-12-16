@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Great Gatsby - Online Library</title>
+    <link rel="stylesheet" href="The-Great-Gatsby.css">
+</head>
+<body>
+    <div class="container">
+        <div class="book-header">
+            <div class="book-image">
+                <img src="photo_2025-11-18_23-35-36.jpg" alt="The Great Gatsby">
+                <button class="favorite-btn">🤍</button>
+            </div>
+            
+            <div class="book-info">
+                <span class="category">Classic Literature</span>
+                <h1 class="book-title">The Great Gatsby</h1>
+                <p class="book-author">by F. Scott Fitzgerald</p>
+                
+                <div class="book-details">
+                    <div class="detail-item">
+                        <span class="detail-icon">📚</span>
+                        <div class="detail-content">
+                            <h4>Publisher</h4>
+                            <p>Charles Scribner's Sons</p>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <span class="detail-icon">📅</span>
+                        <div class="detail-content">
+                            <h4>Year</h4>
+                            <p>1925</p>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <span class="detail-icon">#️⃣</span>
+                        <div class="detail-content">
+                            <h4>ISBN</h4>
+                            <p>978-0-7432-7356-5</p>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <span class="detail-icon">📖</span>
+                        <div class="detail-content">
+                            <h4>Pages</h4>
+                            <p>180</p>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <span class="detail-icon">📋</span>
+                        <div class="detail-content">
+                            <h4>Total Copies</h4>
+                            <p id="totalCopies">3</p>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <span class="detail-icon">⏰</span>
+                        <div class="detail-content">
+                            <h4>Loan Period</h4>
+                            <p>14 days</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="status-section">
+                    <span class="status-label">Status:</span>
+                    <span class="status-badge" id="statusBadge">0 Available</span>
+                    
+                    <div class="user-status" id="userStatus">
+                        <span>📖</span>
+                        <span id="userStatusText"></span>
+                    </div>
+                    
+                    <div class="waiting-list" id="waitingList">
+                        <span class="waiting-list-icon">👥</span>
+                        <span id="waitingListText">5 readers on waiting list</span>
+                    </div>
+                    
+                    <button class="action-btn" id="actionBtn">
+                        <span>📚</span>
+                        <span id="actionBtnText">Borrow Book</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="about-section">
+            <h2 class="section-title">About This Book</h2>
+            <p class="about-text">
+                Set in the summer of 1922, The Great Gatsby follows the life of narrator Nick Carraway and his mysterious neighbor Jay Gatsby, a millionaire known for throwing lavish parties. The novel explores themes of decadence, idealism, resistance to change, and excess, creating a portrait of the Jazz Age that has been described as a cautionary tale regarding the American Dream. Through the tragic love story between Gatsby and Daisy Buchanan, Fitzgerald critiques the hollow pursuit of wealth and status in 1920s America.
+            </p>
+        </div>
+        
+        <div class="reviews-section">
+            <h2 class="section-title">Reader Reviews <span class="reviews-count" id="reviewCount">(0)</span></h2>
+            
+            <div id="reviewsList">
+                <div class="no-reviews">
+                    <p>No reviews yet. Be the first to share your thoughts!</p>
+                </div>
+            </div>
+            
+            <div class="review-form">
+                <h3 class="form-title">Share Your Review</h3>
+                
+                <div class="rating-input">
+                    <label>Your Rating (optional):</label>
+                    <div class="star-rating" id="userRating">
+                        <span class="star" data-rating="1">☆</span>
+                        <span class="star" data-rating="2">☆</span>
+                        <span class="star" data-rating="3">☆</span>
+                        <span class="star" data-rating="4">☆</span>
+                        <span class="star" data-rating="5">☆</span>
+                    </div>
+                </div>
+                
+                <textarea 
+                    class="review-input" 
+                    id="reviewInput" 
+                    placeholder="What did you think of this book? Share your thoughts with other readers... (optional)"></textarea>
+                <button class="post-btn" id="postReviewBtn">Post Review</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="The-Great-Gatsby.js"></script>
+</body>
+</html>

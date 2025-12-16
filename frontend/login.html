@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <div class="login-box">
+        <h2>Log In</h2>
+       <div class="inputs">
+        
+        <label>Email: </label>
+    
+        <input type="email" id="email" class="input-field" placeholder="Email">
+        <label>Password: </label>
+        <input type="password" id="password" class="input-field" placeholder="Password">
+       </div>
+       <div class="buttons">
+        <button class="btn student" onclick="login('student')">Log in as User</button>
+        <button class="btn staff" onclick="loginS()">Log in as Manager</button>
+
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>

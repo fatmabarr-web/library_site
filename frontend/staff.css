@@ -1,0 +1,484 @@
+
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh
+        }
+
+        .header {
+            background: white;
+            padding: 25px 50px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: flex-start;
+            gap: 20px
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .header-text h1 {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 5px
+        }
+
+        .header-text p {
+            font-size: 16px;
+            color: #888
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 50px
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px
+        }
+
+        .tab {
+            padding: 15px 40px;
+            border: none;
+            background: #e8e8e8;
+            color: #666;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 25px;
+            transition: all .3s
+        }
+
+        .tab:hover {
+            background: #d8d8d8
+        }
+
+        .tab.active {
+            background: white;
+            color: #333;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1)
+        }
+
+        .section {
+            display: none
+        }
+
+        .section.active {
+            display: block
+        }
+
+        .search-bar-container {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            align-items: center
+        }
+
+        .search-bar {
+            flex: 1;
+            position: relative
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 15px 20px 15px 50px;
+            font-size: 15px;
+            border: none;
+            background: white;
+            border-radius: 999px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05)
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            font-size: 20px
+        }
+
+        .add-btn {
+            padding: 15px 30px;
+            background: #000;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .list-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px
+        }
+
+        .list-item {
+            background: white;
+            padding: 25px 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start
+        }
+
+        .item-main {
+            flex: 1
+        }
+
+        .item-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px
+        }
+
+        .item-name {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333
+        }
+
+        .status-badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500
+        }
+
+        .status-active {
+            background: #d4edda;
+            color: #155724
+        }
+
+        .status-suspended {
+            background: #f8d7da;
+            color: #721c24
+        }
+
+        .item-details {
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .detail-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #666;
+            font-size: 15px
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start
+        }
+
+        .btn-update {
+            padding: 12px 25px;
+            background: white;
+            color: #333;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer
+        }
+
+        .btn-delete {
+            padding: 12px 25px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer
+        }
+
+        .book-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 25px;
+            width: 100%
+        }
+
+        .book-cover {
+            width: 140px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            flex-shrink: 0
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center
+        }
+
+        .modal.active {
+            display: flex
+        }
+
+        .modal-content {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 85vh;
+            overflow-y: auto
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 32px;
+            cursor: pointer;
+            color: #999
+        }
+
+        .form-group {
+            margin-bottom: 20px
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 15px
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            margin-top: 25px
+        }
+
+        .btn-cancel {
+            background: white;
+            color: #333;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer
+        }
+
+        .btn-save {
+            background: #666;
+            color: white;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px;
+            color: #999;
+            font-size: 18px;
+            background: white;
+            border-radius: 12px
+        }
+
+                /* =============================
+            RESPONSIVE 
+        ==============================*/
+
+        @media (max-width: 992px) {
+            .container {
+                padding: 0 20px;
+                margin: 20px auto;
+            }
+
+            .list-item {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .item-actions {
+                justify-content: flex-end;
+            }
+
+            .book-item {
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 15px 20px;
+                flex-direction: row;
+                align-items: center;
+                justify-content: flex-start;
+                gap: 10px;
+            }
+
+            .logo {
+                width: 45px;
+                height: 45px;
+                font-size: 24px;
+                flex-shrink: 0;
+            }
+
+            .header-text h1 {
+                font-size: 20px;
+            }
+
+            .header-text p {
+                font-size: 12px;
+            }
+
+            .header-text {
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .tabs {
+                flex-wrap: wrap;
+            }
+
+            .tab {
+                flex: 1;
+                text-align: center;
+                padding: 10px 15px;
+                font-size: 14px;
+            }
+
+            .search-bar-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .add-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .list-item {
+                padding: 20px 15px;
+            }
+
+            .book-item {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .book-cover {
+                width: 120px;
+                height: 160px;
+            }
+
+            .book-info {
+                width: 100%;
+            }
+
+            .item-actions {
+                justify-content: space-between;
+                flex-wrap: wrap;
+            }
+
+            .btn-update, .btn-delete {
+                flex: 1;
+                justify-content: center;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-text h1 {
+                font-size: 18px;
+            }
+
+            .header-text p {
+                font-size: 11px;
+            }
+
+            .tab {
+                font-size: 13px;
+                padding: 8px 10px;
+            }
+
+            .btn-update, .btn-delete {
+                width: 100%;
+            }
+
+            .item-actions {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+            }
+        }

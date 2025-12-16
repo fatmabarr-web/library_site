@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luminaria - Admin Dashboard (Persistent)</title>
+    <link rel="stylesheet" href="admin.css">
+    <script src="admin.js"></script>
+    
+</head>
+
+<body>
+    <div class="header">
+        <div class="logo"><img src="logo.png" alt="Luminaria Logo"></div>
+        <div class="header-text">
+            <h1>Luminaria</h1>
+            <p>Admin Dashboard</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('users', event)">Users</button>
+            <button class="tab" onclick="switchTab('staff', event)">Staff</button>
+            <button class="tab" onclick="switchTab('books', event)">Books</button>
+        </div>
+
+        <!-- Users Section -->
+        <div id="users" class="section active">
+            <div class="search-bar-container">
+                <div class="search-bar">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="userSearch" placeholder="Search users by name, email, or phone..."
+                        oninput="searchItems('users')">
+                </div>
+                <button class="add-btn" onclick="addNewUser()">👤 Add Student</button>
+            </div>
+            <div class="list-container" id="usersList"></div>
+        </div>
+
+        <!-- Staff Section -->
+        <div id="staff" class="section">
+            <div class="search-bar-container">
+                <div class="search-bar">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="staffSearch" placeholder="Search staff by name, email, or position..."
+                        oninput="searchItems('staff')">
+                </div>
+                <button class="add-btn" onclick="addNewStaff()">👔 Add Staff</button>
+            </div>
+            <div class="list-container" id="staffList"></div>
+        </div>
+
+        <!-- Books Section -->
+        <div id="books" class="section">
+            <div class="search-bar-container">
+                <div class="search-bar">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="bookSearch" placeholder="Search books by title, author, or ISBN..."
+                        oninput="searchItems('books')">
+                </div>
+                <button class="add-btn" onclick="addNewBook()">📖 Add Book</button>
+            </div>
+            <div class="list-container" id="booksList"></div>
+        </div>
+
+
+    </div>
+
+    <!-- Update Modal -->
+    <div id="updateModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Update Information</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="modalForm"></div>
+        </div>
+    </div>
+
+    
+</body>
+
+</html>

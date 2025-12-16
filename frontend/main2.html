@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Luminaria</title>
+
+  <link rel="stylesheet" href="main2.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="top">
+        <h2>Luminaria </h2>
+        <button id="tabAllBooks"  onclick="logout()">logout</button>
+      </div>
+      <input id="searchInput" class="search-small" placeholder="Search..." />
+    </header>
+
+    <!-- SHELVES VIEW -->
+    <div id="shelvesView">
+      <div id="shelves-container"></div>
+
+      <!-- SHELF 1 — gradient background -->
+      <div class="slider auto-slide shelf-1" data-speed="40">
+      </div> 
+    </div>
+
+    <!-- ALL BOOKS VIEW -->
+    <div id="allBooksView" style="display:none;">
+      <h2>All Books</h2>
+      <div id="allBooksGrid" class="grid"></div>
+    </div>
+
+  </main>
+</div>
+
+<!-- FLOATING NOTIFICATION BUBBLE -->
+<div id="notifyBubble">
+  🔔
+  <span id="notifyDot"></span>
+</div>
+
+<!-- NOTIFICATION POPUP -->
+<div id="notifyPopup">
+  <h3>Notifications</h3>
+  <div id="notifyList"></div>
+</div>
+
+<!-- JS -->
+<script src="main2.js"></script>
+
+</body>
+</html>

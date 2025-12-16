@@ -1,0 +1,656 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  /* This ensures smooth scrolling when clicking navigation links */
+  scroll-behavior: smooth; 
+}
+
+body {
+  font-family: 'Playfair Display', serif;
+  color: #333;
+  overflow-x: hidden;
+  background-color: #1a1a1a; /* Set a default dark background */
+}
+
+/* Header / Navbar */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(26, 26, 26, 0.9); /* Darker background with slight transparency */
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  border-bottom: 1px solid rgba(211, 182, 182, 0);
+}
+
+.navbar {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 90px;
+  display: flex;
+  justify-content: center; 
+  align-items: center;
+}
+
+/* 🎨 Centered Navigation Styling */
+.logo {
+  font-size: 22px;
+  color: #D4A762;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.nav-links li {
+    padding: 0 15px; 
+}
+
+.nav-links li:nth-child(2) { /* Targets 'About' - last link on the left */
+  margin-right: 80px; 
+}
+
+.nav-links li:nth-child(4) { /* Targets 'Services' - first link on the right */
+  margin-left: 80px; 
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #d4d4d4;
+  font-size: 18px;
+  text-transform: lowercase;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #ffffff;
+}
+
+
+/* Section Styles */
+.section {
+  min-height: 100vh;
+  padding: 120px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* 🟡 HOME SECTION */
+.home {
+  position: relative;
+  background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+    url('IMG_7234.jpg') center/cover no-repeat;
+  color: white;
+  overflow: hidden;
+}
+
+/* Lines for Home Section */
+.home::before, .home::after {
+  content: "";
+  position: absolute; left: 0; width: 100vw; height: 2px;
+  background-color: #D4A762; z-index: 2; opacity: 0.9;
+}
+.home::before { top: 0; }
+.home::after { bottom: 0; }
+.home .left-line, .home .right-line {
+  position: absolute; top: 0; width: 2px; height: 100vh;
+  background-color: #D4A762; z-index: 2; opacity: 0.9;
+}
+.home .left-line { left: 0; }
+.home .right-line { right: 0; }
+
+/* Home Content Text and Title Styles */
+.home-content {
+  display: flex; max-width: 900px; margin: 0 auto; 
+  text-align: center; align-items: center; justify-content: center;
+  flex-direction: column; padding-top: 50px; 
+}
+
+.tagline {
+  font-size: 20px; margin-bottom: 10px; letter-spacing: 2px;
+  font-weight: 300; text-transform: uppercase;
+}
+
+.main-title {
+  font-size: 50px; display: flex; line-height: 1; margin-bottom: 15px;
+  letter-spacing: 5px; text-transform: uppercase; align-items: center;
+}
+
+.main-title .highlight {
+  margin-left: 20px; color: #D4A762; 
+}
+
+.description {
+  font-size: 20px; font-weight: 300; max-width: 700px;
+  margin: 0 auto 20px;
+}
+
+/* Button Styles */
+.home-buttons {
+  margin-top: 30px; display: flex; gap: 20px; justify-content: center;
+}
+
+.btn {
+  padding: 12px 30px; border-radius: 50px; font-size: 18px;
+  font-weight: bold; cursor: pointer; transition: all 0.3s ease;
+  min-width: 150px; text-decoration: none; /* Crucial for anchor tags */
+  display: inline-block; /* Crucial for anchor tags to be sized like buttons */
+  text-align: center;
+}
+
+.btn.log-in {
+  background-color: transparent; color: white; border: 2px solid #D4A762; 
+}
+
+.btn.log-in:hover {
+  background-color: #D4A762; color: #333;
+}
+
+.btn.get-inspired {
+  background-color: #D4A762; color: #333; border: 2px solid #D4A762;
+}
+
+.btn.get-inspired:hover {
+  background-color: transparent; color: #D4A762;
+}
+
+/* OTHER SECTIONS */
+.Getinspired { /* Corrected from .getinspired to match HTML */
+  background: #574d4d;
+  color: #e8e8e8;
+}
+
+.Services {
+  background: #3a3a3a;
+  color: #fff;
+}
+
+/* CONTACT SECTION LAYOUT */
+/* CONTACT SECTION (MODIFIED TO BE SHORTER + FIT SCREEN) */
+/* CONTACT SECTION — FIXED HEIGHT, NO OVERFLOW */
+.contact {
+  background-image: url(IMG_7235.JPG);
+  background-size: cover;
+  background-position: center;
+  color: white;
+  
+  /* ↓↓↓ THE FIXES ↓↓↓ */
+  height: 550px; /* Short, fits MacBook Air */
+  padding-top: 140px; /* leave space under navbar */
+  padding-bottom: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  position: relative;
+  overflow: hidden; /* prevent background from pushing into previous section */
+}
+
+/* Title */
+.c-title {
+  font-size: 2.8rem;
+  color: #D4A762;
+   margin-top: 30px;
+  margin-bottom: 30px;
+  text-shadow: 0 0 10px black;
+  text-align: center; /* centers the title horizontally */
+  width: 100%;        /* ensures full width for centering */
+}
+
+
+/* Wrapper */
+.c-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 90%;
+  max-width: 1200px;
+
+  gap: 40px;
+  padding: 10px 0;
+}
+
+
+/* LEFT SIDE INFO */
+.contact-left {
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+  gap: 35px;           /* space between info items */
+  margin-left: 40px;    /* shift slightly right */
+  margin-top: 50px;     /* move the whole block down */
+}
+
+
+/* Individual info items */
+.info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  flex-wrap: nowrap;        /* prevent wrapping */
+}
+
+/* Icon */
+.info-item .icon {
+  font-size: 60px;
+}
+
+/* Titles */
+.info-item h2 {
+  color: #fdfdfc;
+  font-size: 40px;
+  font-weight: 700;
+  margin: 0;          /* remove bottom margin to avoid extra spacing */
+  white-space: nowrap; /* keep title in one line */
+  line-height: 1.2;    /* consistent spacing inside h2 */
+}
+
+.info-item p {
+  font-size: 18px;
+  opacity: 0.9;
+  line-height: 1.5;
+  margin: 0;
+  white-space: nowrap;
+  color: #f7f7d4;
+}
+
+
+
+
+/* RIGHT SIDE FORM BOX */
+.contact-form-box {
+  width: 38%; /* slightly wider so it looks normal */
+  height: 520px;
+  padding: 26px; /* normal padding */
+  border: 3px solid #008cff;
+  border-radius: 20px;
+  background-color: rgba(0,0,0,0.45);
+  margin-bottom: 130px;
+   position: relative;
+  left: 100px;
+  
+}
+.contact-form-box form label {
+  display: block;       /* ensures label is above input */
+  color: #ffffff;
+  font-size: 14px;
+  margin-bottom: 5px;   /* space between label and input */
+  text-align: left;     /* shift label to the left */
+}
+
+
+.form-title {
+  color: #D4A762;
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+/* Inputs */
+.contact-form-box input,
+.contact-form-box textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.18);
+  border: none;
+  font-size: 15px;
+  color: white;
+}
+
+.contact-form-box textarea {
+  height: 100px; /* reduced height */
+  resize: none;
+}
+
+/* Button */
+.contact-form-box button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  background-color: #D4A762;
+  color: #1a1a1a;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact-form-box button:hover {
+  background-color: #c0964f;
+}
+
+
+/* RESPONSIVE CONTACT */
+@media (max-width: 900px) {
+  .c-container {
+    flex-direction: column;
+    gap: 30px;
+    align-items: center;
+  }
+
+  .contact-left,
+  .contact-form-box {
+    width: 90%;
+  }
+}
+
+
+
+
+
+/* 🔥 NEW: ABOUT SECTION SPECIFIC STYLING (Based on the screenshot) */
+.about-section {
+    background: #1f1f1f;
+    color: #e8e8e8;
+    padding: 80px 5%;
+    display: flex;
+    justify-content: center;
+}
+
+.about-content-wrapper {
+    display: flex;
+    max-width: 1200px;
+    width: 100%;
+    gap: 60px;
+    align-items: center;      /* centers vertically */
+}
+
+/* LEFT COLUMN */
+.about-text-column {
+    flex: 1;
+}
+
+/* Right column (image) */
+.about-image-column {
+    flex: 0 0 350px;
+    display: flex;
+    justify-content: center;
+}
+
+/* TITLE */
+.about-title {
+    font-family: "Snell Roundhand","Zapfino","Apple Chancery", cursive;
+    font-size: 5rem;      /* lowered from 7rem so it stops breaking layout */
+    color: #D4A762;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1;
+}
+
+/* DESCRIPTION */
+.about-description {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    word-break: break-word;  /* <<< FIXES YOUR ISSUE */
+}
+
+
+/* BUTTON */
+.read-more-btn {
+    background-color: #D4A762;
+    color: #1a1a1a;
+    font-weight: bold;
+    padding: 12px 28px;
+    border-radius: 6px;
+    border: none;
+    font-size: 1rem;
+    margin-top: 20px;
+    margin-left: 0;           /* FIX: stops it from flying right */
+}
+
+/* IMAGE */
+.about-image {
+    width: 100%;
+    max-width: 350px;
+    border-radius: 10px;
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.7),
+        0 0 0 4px rgba(255, 255, 255, 0.05);
+}
+
+.gi-section {
+    background: #1f1f1f; /* Dark background */
+    color: #e8e8e8;
+    
+    /* Overrides general .section to allow two-column layout */
+    padding: 120px 5%; 
+    min-height: auto; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: left; 
+}
+
+.gi-content-wrapper {
+    display: flex;
+    flex-direction: row; 
+    max-width: 1200px;
+    width: 100%;
+    gap: 80px; 
+    align-items: flex-start; 
+}
+
+.gi-text-column {
+    flex: 1; 
+    padding-top: 20px;
+}
+
+.gi-image-column {
+    flex: 0 0 350px;
+    
+    display: flex;
+    justify-content: flex-end; 
+    align-items: flex-start;
+    margin-right: 700px;
+}
+
+.gi-title {
+   font-family:  "Snell Roundhand","Zapfino", "Apple Chancery", cursive;
+ 
+    font-size: 7rem; 
+    color: #D4A762; /* Gold/Brass color */
+    font-weight: 700;
+    margin-bottom: 30px;
+    margin-top: 0;
+    line-height: 1;
+    
+}
+
+.gi-description {
+    font-family: Arial, sans-serif; /* Cleaner font for body text */
+    font-size: 1.15rem;
+    line-height: 1.6;
+    margin-bottom: 40px;
+    color: #e8e8e8;
+    font-weight: 400;
+   
+}
+
+
+
+.gi-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px; 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 
+                0 0 0 4px rgba(255, 255, 255, 0.05); 
+    display: block;
+}
+
+
+
+/* ===== SERVICES SECTION WRAPPER ===== */
+.services-section {
+  width: 100%;
+  padding: 80px 5%;
+  background: #1f1f1f;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ===== TITLE ===== */
+.services-title {
+  font-family: "Snell Roundhand","Zapfino", "Apple Chancery", cursive;
+  font-size: 3rem;
+  color: #D4A762;
+  margin-bottom: 50px;
+  text-align: center;
+  text-shadow: 0 0 10px black;
+}
+
+
+/* ===== GRID ===== */
+.services-grid {
+  width: 100%;
+  max-width: 1200px;
+
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 per row */
+  gap: 40px;
+}
+
+/* Change for large screens (4 per row) */
+@media (min-width: 1300px) {
+  .services-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Mobile (1 per row) */
+@media (max-width: 700px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ===== SERVICE CARD ===== */
+.service-card {
+  width: 100%;
+  background: rgba(255,255,255,0.08);
+  border-radius: 25px;         /* Rounded rectangle */
+  border: 3px solid #D4A762;   /* Gold border */
+  padding: 25px;
+  height: 240px;               /* Horizontal rectangle shape */
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 15px;
+
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+  transition: 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+}
+
+
+/* ===== IMAGE ===== */
+
+
+/* ===== TEXT ===== */
+.service-card h3 {
+  font-family: "Snell Roundhand","Zapfino", "Apple Chancery", cursive;
+  font-size: 3rem;
+  color: #D4A762;
+}
+
+.service-card p {
+  font-size: 1.5rem;
+  opacity: 0.9;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .about-content-wrapper {
+        flex-direction: column; /* Stack image and text vertically */
+        align-items: center;
+        gap: 50px;
+    }
+
+    .about-title {
+        font-size: 4.5rem; 
+        text-align: center;
+    }
+    
+    .about-text-column {
+        text-align: center;
+    }
+
+    .about-image-column {
+        flex: 1 1 auto;
+        max-width: 90%; 
+        justify-content: center; 
+    }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .section {
+    padding: 100px 30px;
+  }
+
+  /* Adjust lines for smaller screens */
+  .home::before,
+  .home::after {
+    height: 1.5px;
+  }
+
+  .home .left-line,
+  .home .right-line {
+    width: 1.5px;
+  }
+}
+
+
+@media (max-width:1000px) { 
+  .logo { 
+    display: none; 
+  }
+  .navbar { 
+    display: none;
+  }
+}

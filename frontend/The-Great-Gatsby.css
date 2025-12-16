@@ -1,0 +1,526 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: #f5f3ed;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.book-header {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 40px;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.book-image {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.book-image img {
+    width: 280px;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.favorite-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: white;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 22px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    transition: all 0.3s;
+}
+
+.favorite-btn:hover {
+    transform: scale(1.1);
+}
+
+.book-info {
+    flex: 1;
+}
+
+.category {
+    display: inline-block;
+    background: #e8dcc4;
+    color: #7d6c4f;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.book-title {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #2d2d2d;
+}
+
+.book-author {
+    font-size: 20px;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.book-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.detail-icon {
+    font-size: 24px;
+    color: #c4a574;
+}
+
+.detail-content h4 {
+    font-size: 13px;
+    color: #888;
+    font-weight: 500;
+    margin-bottom: 3px;
+}
+
+.detail-content p {
+    font-size: 16px;
+    color: #333;
+    font-weight: 600;
+}
+
+.status-section {
+    margin-top: 30px;
+    padding-top: 30px;
+    border-top: 1px solid #e5e5e5;
+}
+
+.status-label {
+    font-size: 16px;
+    color: #666;
+    margin-right: 15px;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.status-borrowed {
+    background: #fee;
+    color: #c33;
+}
+
+.status-available {
+    background: #e7f5e7;
+    color: #2d862d;
+}
+
+.user-status {
+    background: #e3f2fd;
+    border: 2px solid #90caf9;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    color: #1565c0;
+}
+
+.waiting-list {
+    background: #fff9e6;
+    border: 2px solid #f5e6c8;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.waiting-list-icon {
+    font-size: 24px;
+    color: #c4a574;
+}
+
+.action-btn {
+    background: #c4a574;
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s;
+}
+
+.action-btn:hover {
+    background: #b39563;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(196, 165, 116, 0.3);
+}
+
+.action-btn.return-btn {
+    background: #5c6bc0;
+}
+
+.action-btn.return-btn:hover {
+    background: #3f51b5;
+}
+
+.action-btn.leave-btn {
+    background: #e57373;
+}
+
+.action-btn.leave-btn:hover {
+    background: #ef5350;
+}
+
+.action-btn:disabled {
+    background: #ddd;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.about-section, .reviews-section {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+}
+
+.section-title {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #2d2d2d;
+}
+
+.about-text {
+    color: #555;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.review-item {
+    padding: 25px 0;
+    border-bottom: 1px solid #e5e5e5;
+    transition: background-color 0.2s ease;
+}
+
+.review-item:last-child {
+    border-bottom: none;
+}
+
+.review-item:hover {
+    background-color: #fafafa;
+    padding-left: 10px;
+    padding-right: 10px;
+    margin-left: -10px;
+    margin-right: -10px;
+    border-radius: 6px;
+}
+
+.review-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 12px;
+}
+
+.reviewer-avatar {
+    width: 50px;
+    height: 50px;
+    background: #e8dcc4;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #7d6c4f;
+    font-size: 18px;
+}
+
+.reviewer-info {
+    flex: 1;
+}
+
+.reviewer-name {
+    font-weight: 700;
+    font-size: 16px;
+    color: #2d2d2d;
+    margin-bottom: 3px;
+}
+
+.review-meta {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.review-date {
+    color: #888;
+    font-size: 14px;
+}
+
+.stars {
+    color: #ffc107;
+    font-size: 18px;
+}
+
+.review-text {
+    color: #555;
+    line-height: 1.7;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.review-form {
+    margin-top: 30px;
+    padding-top: 30px;
+    border-top: 1px solid #e5e5e5;
+}
+
+.form-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #2d2d2d;
+}
+
+.rating-input {
+    margin-bottom: 20px;
+}
+
+.rating-input label {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.star-rating {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.star {
+    font-size: 32px;
+    color: #ddd;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.star:hover,
+.star.active {
+    color: #ffc107;
+    transform: scale(1.1);
+}
+
+.review-input {
+    width: 100%;
+    min-height: 120px;
+    padding: 15px;
+    border: 2px solid #e5e5e5;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    resize: vertical;
+    margin-bottom: 15px;
+    transition: border-color 0.3s;
+}
+
+.review-input:focus {
+    outline: none;
+    border-color: #c4a574;
+}
+
+.post-btn {
+    background: #c4a574;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.post-btn:hover {
+    background: #b39563;
+}
+
+.reviews-count {
+    color: #888;
+    font-size: 18px;
+}
+
+.no-reviews {
+    text-align: center;
+    padding: 40px;
+    color: #999;
+}
+
+/* Review action buttons styling - HIDDEN BY DEFAULT */
+.review-actions {
+    display: none;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+/* Show action buttons when hovering over the review item */
+.review-item:hover .review-actions {
+    display: flex;
+}
+
+.edit-review-btn,
+.delete-review-btn {
+    background: transparent;
+    border: 1px solid #d6c8a8;
+    color: #5c4630;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.18s ease;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.edit-review-btn:hover {
+    background: #fff8eb;
+    transform: translateY(-2px);
+    opacity: 1;
+}
+
+.delete-review-btn {
+    border-color: #f2b3b3;
+    color: #a34b4b;
+}
+
+.delete-review-btn:hover {
+    background: #ffecec;
+    transform: translateY(-2px);
+    opacity: 1;
+}
+
+.save-edit-btn {
+    background: #c4a574;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.18s ease;
+    font-size: 14px;
+}
+
+.save-edit-btn:hover {
+    background: #b39563;
+}
+
+.cancel-edit-btn {
+    background: #efefef;
+    border: 1px solid #e0e0e0;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.18s ease;
+    font-size: 14px;
+}
+
+.cancel-edit-btn:hover {
+    background: #e9e9e9;
+}
+
+.edit-textarea {
+    width: 100%;
+    min-height: 80px;
+    padding: 10px;
+    border: 2px solid #c4a574;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 15px;
+    resize: vertical;
+    margin-top: 10px;
+}
+
+.edit-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.no-rating {
+    color: #999;
+    font-style: italic;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .book-header {
+        flex-direction: column;
+    }
+    
+    .book-image img {
+        width: 100%;
+        height: auto;
+    }
+    
+    .book-details {
+        grid-template-columns: 1fr;
+    }
+    
+    .book-title {
+        font-size: 32px;
+    }
+    
+    .star-rating {
+        flex-wrap: wrap;
+    }
+}
